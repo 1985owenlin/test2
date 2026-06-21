@@ -20,8 +20,8 @@ try:
     # 如果 HTTP 狀態碼不是 200，例如 404 或 500，這行會主動丟出錯誤
     response.raise_for_status()
 
-    # 讓 requests 依照網頁內容判斷編碼，避免中文解析出現亂碼
-    response.encoding = response.apparent_encoding
+    # 台灣銀行網頁使用 UTF-8 編碼，直接指定可避免自動判斷造成中文亂碼
+    response.encoding = "UTF-8"
 
     # 使用 BeautifulSoup 解析 HTML 文字
     soup = BeautifulSoup(response.text, "html.parser")
